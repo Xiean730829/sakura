@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111321" />
+    <meta
+      name="description"
+      content="A cinematic, interactive sakura tree study built with Three.js."
+    />
+    <title>SAKURA — Where Silence Becomes Spring</title>
+  </head>
+  <body>
+    <div id="app">
+      <main class="experience" aria-label="Interactive 3D sakura scene">
+        <div id="scene" class="scene-canvas"></div>
+        <div class="screen-vignette" aria-hidden="true"></div>
+
+        <header class="topbar">
+          <a class="brand" href="#top" aria-label="Sakura Studio home">
+            <span class="brand-mark">S</span>
+            <span>SAKURA <span class="brand-muted">/ STUDIO</span></span>
+          </a>
+          <div class="topbar-meta">
+            <span class="live-dot"></span>
+            REAL-TIME BOTANICAL STUDY
+            <span class="meta-divider">—</span>
+            VOL. 01
+          </div>
+        </header>
+
+        <section class="hero-copy">
+          <p class="eyebrow">A DIGITAL SPRING <span>·</span> 001</p>
+          <h1>Where silence<br /><em>becomes spring.</em></h1>
+          <p class="hero-description">
+            An old sakura tree, suspended between moonlight and memory.
+            Explore a small living world made of geometry, light and motion.
+          </p>
+          <div class="hero-actions">
+            <button id="toggle-orbit" class="button button-primary" type="button">
+              PAUSE CAMERA
+            </button>
+            <button id="reset-camera" class="button button-quiet" type="button">
+              RESET VIEW <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+
+        <div class="scene-index" aria-hidden="true">
+          <span class="index-number">01</span>
+          <span class="index-rule"></span>
+          <span>THE OLD SAKURA</span>
+        </div>
+
+        <aside class="control-panel" aria-label="Scene controls">
+          <div class="panel-heading">
+            <span>SCENE SETTINGS</span>
+            <span class="panel-number">LIVE / WEBGL</span>
+          </div>
+
+          <button id="toggle-petals" class="control-row" type="button">
+            <span class="control-icon" aria-hidden="true">✳</span>
+            <span class="control-copy">
+              <strong>Falling petals</strong>
+              <small>Instanced particle system</small>
+            </span>
+            <span id="petal-state" class="toggle-state">ON</span>
+          </button>
+
+          <button id="toggle-light" class="control-row" type="button">
+            <span class="control-icon" aria-hidden="true">☾</span>
+            <span class="control-copy">
+              <strong>Lighting mood</strong>
+              <small>Moonlight / daylight</small>
+            </span>
+            <span id="light-state" class="toggle-state">NIGHT</span>
+          </button>
+
+          <label class="wind-control" for="wind-range">
+            <span class="wind-label">
+              <span>WIND STRENGTH</span>
+              <output id="wind-value" for="wind-range">1.0×</output>
+            </span>
+            <input id="wind-range" type="range" min="0" max="1.8" step="0.1" value="1" />
+          </label>
+
+          <div class="panel-hint">DRAG TO ORBIT <span>·</span> SCROLL TO EXPLORE</div>
+        </aside>
+
+        <footer class="bottom-bar">
+          <span>THREE.JS / PROCEDURAL BOTANY</span>
+          <span>AN INTERACTIVE STUDY IN LIGHT &amp; MOTION</span>
+        </footer>
+
+        <div id="error-message" class="error-message" role="alert" hidden>
+          Your browser could not start WebGL. Try a recent version of Chrome, Edge or Firefox with hardware acceleration enabled.
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

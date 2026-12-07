@@ -80,9 +80,7 @@ export class SakuraExperience {
     this.bokehPass = new BokehPass(this.scene, this.camera, {
       focus: 20,
       aperture: 0.000035,
-      maxblur: 0.006,
-      width: 1,
-      height: 1
+      maxblur: 0.006
     });
     this.composer.addPass(this.bokehPass);
     this.bloomPass = new UnrealBloomPass(

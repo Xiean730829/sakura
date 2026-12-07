@@ -131,7 +131,7 @@ sakura/
 - 数千朵花、草叶、石头与飘落花瓣使用 InstancedMesh。
 - Canvas 程序生成树皮纹理与 bump 细节。
 - GLSL 风动、天空渐变、水面波纹与昼夜光照切换。
-- 月亮、星空、远山、庭院岛屿、石径和灯笼环境。
+- 月亮、星星、远山、庭院岛屿、石径和灯笼环境。
 - OrbitControls、Raycaster 花朵交互、自动环绕与镜头重置。
 - ACES 色调映射、Bokeh 景深、Unreal Bloom、阴影与 Fog。
 - Cinematic / Balanced / Performance 三档画质。
@@ -150,9 +150,9 @@ sakura/
 
 ## 自动检查与在线部署
 
-每次 Pull Request 和推送到 \`main\` 都会运行 TypeScript 检查与生产构建。合并到 \`main\` 后，GitHub Actions 会构建并尝试部署 GitHub Pages。
+每次 Pull Request 和推送到 \`main\` 都会运行 TypeScript 检查与生产构建。合并到 \`main\` 后，GitHub Actions 会尝试自动启用 GitHub Pages 并部署站点。
 
-首次部署前，请在仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**。部署成功后访问：
+如果仓库策略不允许工作流自动启用 Pages，请在仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**。部署成功后访问：
 
 https://xiean730829.github.io/sakura/
 

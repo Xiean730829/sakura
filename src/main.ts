@@ -10,9 +10,11 @@ if (!root) {
 
 try {
   const experience = new SakuraExperience(root);
-  window.addEventListener("beforeunload", () => experience.dispose(), { once: true });
+  window.addEventListener("pagehide", () => experience.dispose(), { once: true });
 } catch (error) {
   console.error("Unable to initialise the Sakura experience:", error);
+  const loadingScreen = root.querySelector<HTMLElement>("#loading-screen");
+  loadingScreen?.classList.add("is-hidden");
   if (errorMessage) {
     errorMessage.hidden = false;
   }

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111321" />
+    <meta name="description" content="An atmospheric, interactive 3D sakura garden. A real-time study in geometry, light, materials and motion." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>SAKURA — The Quiet Between Petals</title>
+  </head>
+  <body>
+    <div id="app" class="experience-shell">
+      <main class="experience" aria-label="Interactive cinematic sakura garden">
+        <div id="scene" class="scene-canvas"></div>
+        <div class="scene-grade" aria-hidden="true"></div>
+        <div class="grain-overlay" aria-hidden="true"></div>
+
+        <div id="loading-screen" class="loading-screen" aria-live="polite">
+          <div class="loading-mark">S</div>
+          <p>SAKURA STUDIO</p>
+          <span>GROWING A QUIET WORLD</span>
+          <div class="loading-line"><i></i></div>
+        </div>
+
+        <div class="ui-layer">
+          <header class="topbar chrome">
+            <a class="brand" href="#top" aria-label="Sakura Studio">
+              <span class="brand-mark">S</span>
+              <span class="brand-name">SAKURA <i>STUDIO</i></span>
+            </a>
+            <div class="edition">
+              <span class="live-indicator"></span>
+              REAL-TIME BOTANICAL STUDY
+              <span class="edition-divider">/</span>
+              NO. 001
+            </div>
+            <button id="cinema-toggle" class="cinema-button" type="button" aria-pressed="false">CINEMATIC VIEW</button>
+          </header>
+
+          <section class="hero-copy chrome">
+            <p class="eyebrow"><span>01</span> — A MOMENT IN SPRING</p>
+            <h1>The quiet<br />between <em>petals.</em></h1>
+            <p class="hero-description">
+              Beneath an old sakura, the world slows down.
+              A small living landscape shaped by geometry, light and wind.
+            </p>
+            <div class="hero-rule"></div>
+            <p class="hero-caption">A DIGITAL GARDEN, MADE TO BE WANDERED.</p>
+          </section>
+
+          <div class="scene-label chrome" aria-hidden="true">
+            <span class="scene-label-index">I.</span>
+            <span class="scene-label-line"></span>
+            <span>THE OLD SAKURA</span>
+          </div>
+
+          <aside class="control-panel chrome" aria-label="Scene controls">
+            <div class="panel-topline">
+              <span>THE ATMOSPHERE</span>
+              <span class="panel-live"><i></i> LIVE SCENE</span>
+            </div>
+
+            <button id="petals-toggle" class="control-row" type="button" aria-pressed="true">
+              <span class="control-symbol">✳</span>
+              <span class="control-text">
+                <strong>Falling petals</strong>
+                <small>Instanced particle field</small>
+              </span>
+              <span id="petals-state" class="control-state">ON</span>
+            </button>
+
+            <button id="day-toggle" class="control-row" type="button" aria-pressed="false">
+              <span class="control-symbol">☾</span>
+              <span class="control-text">
+                <strong>Lighting mood</strong>
+                <small>Moonlight / golden hour</small>
+              </span>
+              <span id="day-state" class="control-state">MOONLIGHT</span>
+            </button>
+
+            <div class="wind-control">
+              <label class="wind-label" for="wind-range">
+                <span>WIND INTENSITY</span>
+                <output id="wind-value" for="wind-range">0.9×</output>
+              </label>
+              <input id="wind-range" type="range" min="0" max="1.8" step="0.1" value="0.9" />
+            </div>
+
+            <div class="quality-control">
+              <label for="quality-select">RENDER QUALITY</label>
+              <select id="quality-select">
+                <option value="cinematic" selected>Cinematic</option>
+                <option value="balanced">Balanced</option>
+                <option value="performance">Performance</option>
+              </select>
+            </div>
+
+            <div class="panel-footer">
+              <span>DRAG TO ORBIT</span>
+              <span>SCROLL TO ZOOM</span>
+            </div>
+          </aside>
+
+          <div class="camera-tools chrome">
+            <button id="camera-toggle" type="button" aria-pressed="true">
+              <span class="camera-tool-icon">Ⅱ</span>
+              <span id="camera-toggle-label">PAUSE ORBIT</span>
+            </button>
+            <button id="camera-reset" type="button">
+              <span class="camera-tool-icon">↺</span>
+              <span>RESET VIEW</span>
+            </button>
+          </div>
+
+          <div id="interaction-hint" class="interaction-hint">A little wind, just for you.</div>
+
+          <footer class="bottom-bar chrome">
+            <span>THREE.JS <i>×</i> PROCEDURAL BOTANY</span>
+            <span class="bottom-center">AN INTERACTIVE STUDY IN LIGHT &amp; MOTION</span>
+            <span>35° 41' N &nbsp; 139° 41' E</span>
+          </footer>
+        </div>
+
+        <div id="error-message" class="error-message" role="alert" hidden>
+          <strong>THE GARDEN COULD NOT OPEN</strong>
+          <p>Your browser could not initialise WebGL. Please use a recent version of Chrome, Edge or Firefox and enable hardware acceleration.</p>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

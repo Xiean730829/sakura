@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { BokehPass } from "three/examples/jsm/postprocessing/BokehPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { PetalField } from "./PetalField";
@@ -16,6 +17,7 @@ export class SakuraExperience {
   private readonly renderer: THREE.WebGLRenderer;
   private readonly controls: OrbitControls;
   private readonly composer: EffectComposer;
+  private readonly bokehPass: BokehPass;
   private readonly bloomPass: UnrealBloomPass;
   private readonly clock = new THREE.Clock();
   private readonly environment = new SakuraEnvironment();
@@ -75,6 +77,14 @@ export class SakuraExperience {
 
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
+    this.bokehPass = new BokehPass(this.scene, this.camera, {
+      focus: 20,
+      aperture: 0.000035,
+      maxblur: 0.006,
+      width: 1,
+      height: 1
+    });
+    this.composer.addPass(this.bokehPass);
     this.bloomPass = new UnrealBloomPass(
       new THREE.Vector2(1, 1),
       0.72,
@@ -161,6 +171,7 @@ export class SakuraExperience {
     const pixelRatio = quality === "cinematic" ? 1.65 : quality === "balanced" ? 1.25 : 0.9;
     const bloomStrength = quality === "cinematic" ? 0.72 : quality === "balanced" ? 0.52 : 0.34;
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, pixelRatio));
+    this.bokehPass.enabled = quality === "cinematic";
     this.bloomPass.strength = bloomStrength;
     this.bloomPass.radius = quality === "cinematic" ? 0.58 : 0.42;
     this.onResize();

@@ -45,6 +45,8 @@ Scene
   ↓
 RenderPass
   ↓
+BokehPass（Cinematic 档启用）
+  ↓
 UnrealBloomPass
   ↓
 OutputPass
@@ -53,13 +55,12 @@ Screen
 \`\`\`
 
 - RenderPass：渲染场景本身。
+- BokehPass：基于深度信息做轻微景深模糊，只在 Cinematic 档启用。
 - UnrealBloomPass：从高亮区域提取光并扩散，制造柔和辉光。
 - OutputPass：处理最终输出阶段的色调映射与颜色空间转换。
 
-Bloom 过强会让花朵失去边缘细节。调节时应先确定高亮阈值，再控制强度和扩散半径。
+Bloom 过强会让花朵失去边缘细节。景深过强则会让树冠局部失焦。调节时应优先保证主体花簇清晰，再让远山和前景产生轻微虚化。
 
 ## 雾与景深
 
-当前版本使用 FogExp2，让远处景物逐渐融入背景色，建立空间层次。雾不是景深：雾由物体到相机的距离决定，景深由镜头焦点和光圈模型决定。
-
-后续若增加 Bokeh / Depth of Field，应将其作为独立后期 Pass，并为移动设备提供关闭选项。
+当前版本同时使用 FogExp2 与 BokehPass。雾由物体到相机的距离决定，景深由镜头焦点和光圈模型决定，两者不是同一种效果。

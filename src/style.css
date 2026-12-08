@@ -35,7 +35,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .edition { display: flex; align-items: center; gap: 10px; color: rgba(247,231,238,.52); font-size: 8px; }
 .live-indicator, .panel-live i { width: 6px; height: 6px; display: inline-block; border-radius: 50%; background: #b6d4b8; box-shadow: 0 0 11px rgba(182,212,184,.8); }
 .edition-divider { color: rgba(255,255,255,.28); }
-.cinema-button { border: 1px solid rgba(255,236,243,.25); padding: 11px 14px; color: rgba(255,241,246,.78); background: rgba(25,23,37,.24); font-size: 8px; cursor: pointer; transition: .25s ease; }
+.cinema-button { position: absolute; z-index: 5; top: 32px; right: 5.1%; pointer-events: auto; border: 1px solid rgba(255,236,243,.25); padding: 11px 14px; color: rgba(255,241,246,.78); background: rgba(25,23,37,.24); font-size: 8px; cursor: pointer; transition: .25s ease; }
 .cinema-button:hover { color: #fff; border-color: var(--pink); background: rgba(239,182,202,.1); }
 .hero-copy { position: absolute; left: 10.1%; top: 26%; width: min(430px, 37vw); }
 .eyebrow { margin: 0 0 23px; color: var(--pink); font-size: 9px; }
@@ -102,7 +102,7 @@ input[type="range"] { width: 100%; margin: 13px 0 1px; accent-color: #efb6ca; cu
   .topbar, .bottom-bar { left: 20px; right: 20px; }
   .topbar { top: 18px; }
   .brand-name { font-size: 9px; }
-  .cinema-button { padding: 9px 10px; font-size: 7px; }
+  .cinema-button { top: 18px; right: 20px; padding: 9px 10px; font-size: 7px; }
   .scene-grade { background: linear-gradient(180deg, rgba(12,13,23,.62), rgba(12,13,23,.12) 42%, rgba(12,13,23,.65)); }
   .hero-copy { left: 7%; top: 15%; width: 86%; }
   .eyebrow { margin-bottom: 15px; font-size: 8px; }

@@ -11,7 +11,7 @@ npm run dev
 
 ## B. 首次启用 GitHub Pages（只需一次）
 
-GitHub Actions 的默认 GITHUB_TOKEN 可以发布已经启用的 Pages 站点，但当前权限不能替仓库创建 Pages 站点。第一次部署前，需要仓库所有者手动完成：
+GitHub Actions 的默认 GITHUB_TOKEN 可以发布已经启用的 Pages 站点，但当前权限不能替仓库创建 Pages 站点。未启用时，部署工作流会正常执行生产构建、给出提示并跳过部署，不会把构建检查标记为失败。第一次真正发布前，需要仓库所有者手动完成：
 
 1. 打开 GitHub 仓库 `Xiean730829/sakura`。
 2. 进入 **Settings → Pages**。

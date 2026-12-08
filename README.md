@@ -152,7 +152,7 @@ sakura/
 
 每次 Pull Request 和推送到 main 都会运行 TypeScript 检查、Blender Python 脚本语法检查与生产构建。合并到 main 后，GitHub Actions 会构建并尝试部署站点。
 
-**首次部署需要仓库所有者手动启用一次 Pages：** 打开仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions** 并保存。当前仓库的 Actions GITHUB_TOKEN 没有创建 Pages 站点所需的管理权限，因此工作流不再尝试自动创建站点。完成这一步后，后续推送到 main 会自动部署。详细步骤见 [部署与验收指南](docs/06-deployment-and-validation.md)。
+**首次部署需要仓库所有者手动启用一次 Pages：** 打开仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions** 并保存。当前仓库的 Actions GITHUB_TOKEN 没有创建 Pages 站点所需的管理权限，因此工作流不会尝试自动创建站点；未启用时会正常构建并跳过部署，同时给出提示。完成这一步后，后续推送到 main 会自动部署。详细步骤见 [部署与验收指南](docs/06-deployment-and-validation.md)。
 
 部署成功后访问：
 

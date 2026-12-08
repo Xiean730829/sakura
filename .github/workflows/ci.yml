@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    name: Typecheck and production build
+    name: Typecheck, Blender syntax check and production build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -22,5 +22,7 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Check Blender generator syntax
+        run: python3 -m py_compile blender/generate_sakura_tree.py
       - name: Typecheck and build
         run: npm run build

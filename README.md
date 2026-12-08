@@ -150,9 +150,11 @@ sakura/
 
 ## 自动检查与在线部署
 
-每次 Pull Request 和推送到 \`main\` 都会运行 TypeScript 检查与生产构建。合并到 \`main\` 后，GitHub Actions 会尝试自动启用 GitHub Pages 并部署站点。
+每次 Pull Request 和推送到 main 都会运行 TypeScript 检查、Blender Python 脚本语法检查与生产构建。合并到 main 后，GitHub Actions 会构建并尝试部署站点。
 
-如果仓库策略不允许工作流自动启用 Pages，请在仓库 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**。部署成功后访问：
+**首次部署需要仓库所有者手动启用一次 Pages：** 打开仓库 **Settings → Pages → Build and deployment → Source**，选择 **GitHub Actions** 并保存。当前仓库的 Actions GITHUB_TOKEN 没有创建 Pages 站点所需的管理权限，因此工作流不再尝试自动创建站点。完成这一步后，后续推送到 main 会自动部署。详细步骤见 [部署与验收指南](docs/06-deployment-and-validation.md)。
+
+部署成功后访问：
 
 https://xiean730829.github.io/sakura/
 
@@ -163,6 +165,7 @@ https://xiean730829.github.io/sakura/
 - [03 — 程序化建模](docs/03-procedural-modeling.md)
 - [04 — 动画与 Shader](docs/04-animation-and-shaders.md)
 - [05 — 性能与验证](docs/05-performance.md)
+- [06 — 部署与验收](docs/06-deployment-and-validation.md)
 - [Blender 模型生成](blender/README.md)
 
 ## License

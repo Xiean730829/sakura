@@ -6,3 +6,6 @@ blender/exports/
 *.log
 .vscode/
 .idea/
+
+__pycache__/
+*.py[cod]
